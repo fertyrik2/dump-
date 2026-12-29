@@ -1,0 +1,23 @@
+name: dump-il2cpp
+on:
+  workflow_dispatch:
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Clone Il2CppDumper
+        run: git clone https://github.com/Perfare/Il2CppDumper.git
+      - name: Build
+        run: cd Il2CppDumper && dotnet build -c Release
+      - name: Run dumper
+        run: |
+          dotnet Il2CppDumper/bin/Release/net8.0/Il2CppDumper.dll \
+            libil2cpp.so global-metadata.dat dump
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dump
+          path: dump/

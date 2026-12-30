@@ -9,10 +9,6 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
-      - name: Download inputs from release
-        run: |
-          curl -L -o libil2cpp.so "https://github.com/fertyrik2/dump-/releases/download/v1/libil2cpp.so"
-          curl -L -o global-metadata.dat "https://github.com/fertyrik2/dump-/releases/download/v1/global-metadata.dat"
       - name: Clone Il2CppDumper
         run: git clone https://github.com/Perfare/Il2CppDumper.git
       - name: Build
